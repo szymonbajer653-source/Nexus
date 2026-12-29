@@ -1,11 +1,18 @@
-# Memecoin Radar
+# Nexus
 
-Strona z cenami memecoinów (CoinGecko) i wiadomościami ze świata (GDELT). Nie wymaga kluczy API.
+Nexus to projekt open source, który ma pomagać osobom nierozumiejącym tradingu.
 
-## Uruchomienie na GitHub Pages
-1. Utwórz nowe publiczne repozytorium na GitHub.
-2. Kliknij "uploading an existing file" i przeciągnij pliki z tego folderu.
-3. Settings → Pages → Source: "Deploy from a branch", gałąź `main`, folder `/ (root)`.
+## Status
+Wczesny etap rozwoju. Projekt tworzę samodzielnie.
+
+## Plan
+- ceny memecoinów na żywo
+- wiadomości ze świata związane z krypto
+- proste wyjaśnienia pojęć dla początkujących
+
+## Uwaga
+To nie jest porada inwestycyjna. Memecoiny są bardzo ryzykowne.
+ (root)`.
 4. Po chwili strona będzie pod adresem `https://TWOJA-NAZWA.github.io/NAZWA-REPO/`.
 
 Darmowe API mają limity zapytań. To nie jest porada inwestycyjna.
