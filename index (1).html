@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0e;--card:#101116;--line:#1f2128;--ink:#ececf0;--mut:#7c808c;--g:#00d995;--r:#ff4d4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0 0 0 45px;background:var(--bg);color:var(--ink);font:11px/1.45 Inter,Roboto,system-ui,sans-serif}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{position:fixed;inset:0 auto 0 0;width:45px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:9px;padding:19px 0 14px;z-index:2;background:var(--bg)}
+nav button{width:31px;height:35px;flex:none;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:9px;padding:0;position:relative}
+nav .logo{width:27px;height:27px;background:var(--g);color:#000;margin-bottom:24px}
+nav .on{background:#0d211d;color:var(--g)}
+nav .on::before{content:"";position:absolute;left:-7px;width:2px;height:18px;background:var(--g)}
+nav .sp{margin-top:auto}
+nav .nx{width:28px;height:28px;border-radius:50%;background:#1a1c23;font:700 8px system-ui}
+header{display:flex;align-items:center;gap:12px;height:62px;padding:0 16px 0 14px;border-bottom:1px solid var(--line)}
+header b{font-size:16px;letter-spacing:4px;margin-right:auto}
+#status::before,.dot::before{content:"● ";color:var(--g)}
+header button,.mark{background:none;border:0;color:var(--mut);padding:0}
+#ticker{display:flex;overflow-x:auto;white-space:nowrap;height:40px;border-bottom:1px solid var(--line);scrollbar-width:none}
+#ticker span{padding:0 13px;border-right:1px solid var(--line);line-height:40px}
+main{padding:18px 13px;max-width:900px;margin:auto}
+.eye{font-size:8px;letter-spacing:2.5px}
+h1{font-size:21px;margin:14px 0 8px;letter-spacing:-.5px}
+h2{font-size:12px;margin:18px 0 8px}
+p,small{color:var(--mut)}small{font-size:9px}p{margin:0 0 14px}
+.search{display:flex;align-items:center;gap:10px;height:37px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--mut)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit}
+#tabs{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);margin:18px 0 16px;scrollbar-width:none}
+#tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:inherit;padding:0 0 10px}
+#tabs button.on{color:var(--g);border-color:var(--g)}
+.hot{font-style:normal;font-size:8px;background:#1d1830;color:#a78bfa;border-radius:3px;padding:2px 4px;margin-left:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:0}
+.stats .card{height:107px;position:relative}
+.card strong{display:block;font-size:18px;margin:12px 0 9px}
+.stats svg{position:absolute;right:10px;bottom:11px;width:36px;height:14px;stroke:var(--g);stroke-width:1.2}
+.stats .gauge{width:36px;height:22px;stroke-width:4;bottom:30px}
+#list{margin-top:15px;padding:0 11px}
+.title{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700}
+.row{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ic{width:27px;height:27px;border-radius:50%;flex:none;background:#1c3b52;display:grid;place-items:center}
+.row .n{flex:1;min-width:0}.row .v{text-align:right;font-weight:700;font-size:12px}
+.row small{display:block}
+.mark.saved{color:var(--g)}
+.up{color:var(--g)!important}.down{color:var(--r)!important}
+a{color:var(--ink)}details{padding:5px 0}
+#learn details{margin-bottom:8px;font-size:13px}#learn summary{font-weight:700}#csv{color:var(--ink);margin-bottom:10px}[hidden]{display:none!important}.row button.n{background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0}
+#chart{position:fixed;inset:0;z-index:5;background:var(--bg);padding:14px;display:flex;flex-direction:column;gap:10px}
+#chart button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:8px 12px}
+#chart button.on{color:var(--g);border-color:var(--g)}
+#plot{flex:1;min-height:0}#ticker span{cursor:pointer}button{cursor:pointer;touch-action:manipulation}button:active{opacity:.5}main{padding-bottom:70vh}</style>
+</head>
+<body>
+<nav><button class="logo" data-go="top" aria-label="Start"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></button><button class="on" data-t="crypto" aria-label="Overview"><svg viewBox="0 0 24 24"><path d="M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z"/></svg></button><button data-t="meme" aria-label="Memecoins"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></button><button data-go="newsy" aria-label="News"><svg viewBox="0 0 24 24"><path d="M12 12h.01M8 8a6 6 0 000 8M16 8a6 6 0 010 8M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></svg></button><button data-t="fiat" aria-label="Currencies"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></button><button data-t="watch" aria-label="Watchlist"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button data-view="db" aria-label="Baza cen"><svg viewBox="0 0 24 24"><path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg></button><button class="sp" data-go="search" aria-label="Filter"><svg viewBox="0 0 24 24"><path d="M3 8h9M18 8h3M15 5v6M3 16h3M12 16h9M9 13v6"/></svg></button><button data-view="learn" aria-label="Akademia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M9.5 9a2.5 2.5 0 115 1c-1 1-2.500 1.500-2.500 3M12 17h.01"/></svg></button><button class="nx" data-go="top">NX</button></nav>
+<header id="top"><b>NEXUS</b><small>v4</small><small id="status">Connecting…</small><button data-go="newsy" aria-label="News"><svg viewBox="0 0 24 24"><path d="M6 17V10a6 6 0 0112 0v7l2 1H4zM10 21h4"/></svg></button></header>
+<div id="ticker"></div>
+<main><div id="home" class="view">
+<div class="eye dot">THE MARKET NEVER SLEEPS</div>
+<h1>Your edge starts here.</h1>
+<p>Cut through the noise. Connect the signals. Trade with perspective.</p>
+<label class="search"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14M16 16l5 5"/></svg><input id="search" placeholder="Search coins, tickers..."></label>
+<div id="tabs"><button data-t="crypto" class="on">Overview</button><button data-t="meme">Memecoin Radar<i class="hot">HOT</i></button><button data-go="newsy">News &amp; Macro</button><button data-t="fiat">Currencies</button><button data-t="watch">Watchlist</button></div>
+<div class="stats">
+<div class="card"><small>Total market cap</small><strong id="cap">…</strong><small>BTC trend, 7d</small><span id="s1"></span></div>
+<div class="card"><small>24h trading volume</small><strong id="vol">…</strong><small>Across all markets</small></div>
+<div class="card"><small>BTC dominance</small><strong id="dom">…</strong><small>Share of market cap</small></div>
+<div class="card"><small>Fear &amp; Greed Index</small><strong id="fear">…</strong><small id="mood">Market sentiment</small><svg class="gauge" viewBox="0 0 40 24"><path d="M4 22a16 16 0 0132 0" style="stroke:#262932"/><path id="arc" pathLength="100" stroke-dasharray="0 100" d="M4 22a16 16 0 0132 0"/></svg></div>
+</div>
+<div class="card" id="list">Loading…</div>
+<h2 id="newsy">Wiadomości ze świata</h2>
+<div class="card" id="news">Ładowanie…</div>
+<p>To nie jest porada inwestycyjna. Źródła: CoinGecko, NBP, alternative.me, GDELT.</p>
+</div><div id="learn" class="view" hidden><h1>Akademia</h1><details class="card"><summary>Czym jest kryptowaluta</summary><p>Cyfrowy pieniądz zapisywany w blockchainie, czyli wspólnym rejestrze prowadzonym przez wiele komputerów. Nie ma banku, który cofnie błędny przelew. Kto traci klucz do portfela, zwykle traci też środki.</p></details><details class="card"><summary>Czym są memecoiny</summary><p>Tokeny oparte na żartach, obrazkach i modzie. Często nie mają produktu ani przychodów, więc cena zależy głównie od uwagi ludzi. Gdy zainteresowanie znika, spadek może przekroczyć 90%.</p></details><details class="card"><summary>Kapitalizacja i podaż</summary><p>Kapitalizacja to cena razy liczba monet w obiegu. Niska cena jednej monety nie oznacza, że jest tania: przy bilionach sztuk nawet ułamek centa daje dużą wycenę. Sprawdzaj też, ile monet może jeszcze powstać.</p></details><details class="card"><summary>Płynność i poślizg</summary><p>Płynność mówi, jak łatwo sprzedać bez ruszania ceny. Przy małej płynności dostajesz mniej, niż pokazuje ekran. Ta różnica to poślizg.</p></details><details class="card"><summary>Zmienność i ryzyko</summary><p>Po spadku o 50% potrzeba wzrostu o 100%, żeby wrócić do punktu wyjścia. Dlatego liczy się wielkość pozycji: ryzykuj tylko pieniądze, których utratę zniesiesz.</p></details><details class="card"><summary>Trend, wsparcie i opór</summary><p>Trend to ogólny kierunek ceny. Wsparcie to okolica, gdzie dotąd pojawiali się kupujący, a opór to miejsce, gdzie przeważali sprzedający. To obserwacje z przeszłości, nie gwarancje.</p></details><details class="card"><summary>Dźwignia</summary><p>Handel za pożyczone środki. Przy dźwigni 10x ruch o około 10% przeciwko Tobie może wyzerować wpłatę. Początkujący powinni jej unikać.</p></details><details class="card"><summary>Psychologia: FOMO i panika</summary><p>FOMO to strach, że okazja ucieknie, przez który kupuje się na szczycie. Panika każe sprzedawać w dołku. Pomaga plan zapisany przed transakcją.</p></details><details class="card"><summary>Waluty zwykłe i banki centralne</summary><p>Kurs zależy m.in. od stóp procentowych, inflacji i sytuacji gospodarczej. Wyższe stopy często przyciągają kapitał do danej waluty i mogą też osłabiać ryzykowne aktywa.</p></details><details class="card"><summary>Oszustwa</summary><p>Rug pull to wycofanie pieniędzy przez twórców. Pump and dump to sztuczne pompowanie ceny i sprzedaż nowym kupującym. Nie ufaj obietnicom pewnego zysku i nikomu nie podawaj frazy odzyskiwania.</p></details><p>To nie jest porada inwestycyjna.</p></div><div id="db" class="view" hidden><h1>Baza cen</h1><p>Zapis co sekundę w tej przeglądarce (ostatnie 600 wpisów).</p><button id="csv" class="card">Pobierz CSV</button><div class="card" id="rows"></div></div></main>
+<div id="chart" hidden><div><button id="close">← Wróć</button> <b id="cname"></b></div><div id="tf"><button data-i="15m">15m</button> <button data-i="1h" class="on">1H</button> <button data-i="4h">4H</button> <button data-i="1d">1D</button></div><small id="cinfo"></small><div id="plot"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const CG='https://api.coingecko.com/api/v3/';
+const MK=CG+'coins/markets?vs_currency=usd&per_page=20&sparkline=true';
+const data={crypto:[],meme:[],fiat:[]};let saved=[];try{saved=JSON.parse(localStorage.nx||'[]')}catch{}let tab='crypto';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw r.status;return r.json()};
+const num=v=>v==null?'—':v.toLocaleString('pl-PL',{maximumSignificantDigits:5});
+const big=v=>'$'+(v>=1e12?(v/1e12).toFixed(2)+' bln':(v/1e9).toFixed(1)+' mld');
+const chg=v=>v==null?'':`<small class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(2)}%</small>`;
+function show(){
+  const q=$('search').value.toLowerCase();
+  const all=tab==='watch'?[...data.crypto,...data.meme,...data.fiat].filter((x,i,l)=>saved.includes(x.s)&&l.findIndex(y=>y.s===x.s)===i):data[tab];
+  const rows=all.filter(x=>(x.s+' '+x.n).toLowerCase().includes(q));
+  const name={crypto:'Market overview',meme:'Memecoin Radar',fiat:'Currencies (PLN, NBP)',watch:'Watchlist'}[tab];
+  const key=tab+'|'+rows.map(x=>x.s).join()+'|'+saved.join();
+  if($('list').dataset.k===key){const v=$('list').querySelectorAll('.v');rows.forEach((x,i)=>v[i].innerHTML=x.p+chg(x.c));return}
+  $('list').dataset.k=key;
+  $('list').innerHTML=`<div class="title">${name}<small class="dot">${tab==='fiat'?'Daily rates':'Live prices'}</small></div>`+(rows.map(x=>`<div class="row">${x.i?`<img class="ic" src="${esc(x.i)}" alt="">`:`<span class="ic">${esc(x.s[0])}</span>`}<button class="n" data-chart="${esc(x.s)}"><b>${esc(x.s)}</b><small>${esc(x.n)} ›</small></button><button class="mark ${saved.includes(x.s)?'saved':''}" data-s="${esc(x.s)}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><span class="v">${x.p}${chg(x.c)}</span></div>`).join('')||'<p style="padding:12px 0">Nothing to show.</p>');
+}
+async function coins(key,url){
+  try{
+    data[key]=(await get(url)).map(c=>({id:c.id,s:c.symbol.toUpperCase(),n:c.name,p:'$'+num(c.current_price),i:c.image,raw:c.current_price,h:c.sparkline_in_7d?.price,c:c.price_change_percentage_24h}));
+    $('status').textContent='● '+new Date().toLocaleTimeString('pl-PL');
+    if(key==='crypto')$('ticker').innerHTML=data.crypto.slice(0,8).map(x=>`<span data-chart="${esc(x.s)}"><b>${esc(x.s)}</b> ${x.p} <span class="${x.c>0?'up':'down'}">${(x.c??0).toFixed(2)}%</span></span>`).join('');
+    const h=data.crypto[0]?.h;
+    if(h){const lo=Math.min(...h),d=Math.max(...h)-lo||1;$('s1').innerHTML=`<svg viewBox="0 0 36 14"><polyline points="${h.map((v,i)=>(i/(h.length-1)*36).toFixed(1)+','+(13-(v-lo)/d*12).toFixed(1)).join(' ')}"/></svg>`}
+    show();
+  }catch{$('status').textContent='Błąd cen, spróbuj za minutę';show()}
+}
+async function fiat(){
+  try{
+    const [old,now]=await get('https://api.nbp.pl/api/exchangerates/tables/a/last/2/?format=json');
+    data.fiat=now.rates.map(r=>{const o=old.rates.find(x=>x.code===r.code);return{s:r.code,n:r.currency,p:num(r.mid)+' zł',c:o?(r.mid/o.mid-1)*100:null}});
+    show();
+  }catch{}
+}
+async function stats(){
+  try{const d=(await get(CG+'global')).data;$('cap').textContent=big(d.total_market_cap.usd);$('vol').textContent=big(d.total_volume.usd);$('dom').textContent=d.market_cap_percentage.btc.toFixed(1)+'%'}catch{}
+  try{const f=(await get('https://api.alternative.me/fng/')).data[0];$('fear').textContent=f.value;$('mood').textContent=f.value_classification;$('arc').setAttribute('stroke-dasharray',f.value+' 100')}catch{}
+}
+async function news(){
+  try{
+    const d=await get('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=10&sort=datedesc&query='+encodeURIComponent('(bitcoin OR memecoin OR "central bank") sourcelang:english'));
+    $('news').innerHTML=d.articles.filter(a=>/^https?:/.test(a.url)).map(a=>`<div class="row"><span><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><small>${esc(a.domain)}</small></span></div>`).join('');
+  }catch{$('news').textContent='Nie udało się pobrać wiadomości.'}
+}
+function load(){coins('crypto',MK);coins('meme',MK+'&category=meme-token');stats()}
+$('search').oninput=show;
+document.onclick=e=>{
+  const c=e.target.closest('[data-chart]');if(c){openChart(c.dataset.chart);return}
+  const el=e.target.closest('button');if(!el)return;
+  const {t,go,s:sym,view}=el.dataset;
+  if(view||t||go){const v=view||'home';document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);if(view){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===el));scrollTo(0,0);draw()}}
+  if(sym){saved=saved.includes(sym)?saved.filter(x=>x!==sym):[...saved,sym];try{localStorage.nx=JSON.stringify(saved)}catch{}show()}
+  if(go==='search'){scrollTo(0,0);$('search').focus()}else if(go==='top')scrollTo({top:0,behavior:'smooth'});else if(go){$(go).scrollIntoView({behavior:'smooth'});$(go).style.color='var(--g)';setTimeout(()=>$(go).style.color='',1500)}
+  if(t){tab=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));show();if(el.closest('nav'))$('list').scrollIntoView()}
+};
+const live={};let log=[],tick=0;try{log=JSON.parse(localStorage.nxlog||'[]')}catch{}
+function connect(){
+  const w=new WebSocket('wss://data-stream.binance.vision/ws/!miniTicker@arr');
+  w.onmessage=e=>{for(const m of JSON.parse(e.data))live[m.s]={p:+m.c,o:+m.o,at:Date.now()}};
+  w.onclose=()=>setTimeout(connect,3000);
+}
+function draw(){
+  if(!$('db').hidden)$('rows').innerHTML=log.slice(-30).reverse().map(r=>`<div class="row"><span class="n">${esc(r[1])}<small>${new Date(r[0]).toLocaleTimeString('pl-PL')}</small></span><span class="v">$${num(r[2])}</span></div>`).join('')||'Czekam na dane…';
+}
+setInterval(()=>{
+  const now=Date.now(),seen=new Set();
+  for(const x of [...data.crypto,...data.meme]){
+    const l=live[x.s+'USDT'];
+    if(!l||now-l.at>5000||(x.raw&&Math.abs(l.p/x.raw-1)>.2))continue;
+    x.raw=l.p;x.p='$'+num(l.p);x.c=(l.p/l.o-1)*100;
+    if(!seen.has(x.s)&&['BTC','ETH','SOL','DOGE','PEPE'].includes(x.s)){seen.add(x.s);log.push([now,x.s,l.p])}
+  }
+  log=log.slice(-600);
+  if(++tick%5===0)try{localStorage.nxlog=JSON.stringify(log)}catch{}
+  if(data.crypto.length){show();draw();$('status').textContent=(seen.size?'● LIVE ':'○ ')+new Date().toLocaleTimeString('pl-PL');
+    $('ticker').firstChild&&data.crypto.slice(0,8).forEach((x,i)=>{const t=$('ticker').children[i];if(t)t.innerHTML=`<b>${esc(x.s)}</b> ${x.p} <i class="${x.c>0?'up':'down'}">${(x.c??0).toFixed(2)}%</i>`})}
+},1000);
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['czas,symbol,cena_usd\n'+log.map(r=>new Date(r[0]).toISOString()+','+r[1]+','+r[2]).join('\n')],{type:'text/csv'}));a.download='nexus-ceny.csv';a.click()};
+connect();
+let chart,cur,iv='1h',req=0;
+function openChart(sym){
+  cur=[...data.crypto,...data.meme,...data.fiat].find(x=>x.s===sym);if(!cur)return;
+  $('chart').hidden=false;$('cname').textContent=cur.n+' ('+cur.s+')';plot();
+}
+async function plot(){
+  const id=++req,x=cur,fx=!x.id;$('tf').hidden=fx;$('cinfo').textContent='Ładowanie wykresu…';
+  if(chart){chart.remove();chart=null}
+  try{
+    let rows,line=false,note;
+    if(fx){
+      const d=await get('https://api.nbp.pl/api/exchangerates/rates/a/'+x.s+'/last/90/?format=json');
+      rows=d.rates.map(r=>({time:r.effectiveDate,value:r.mid}));line=true;note='Kurs średni NBP w PLN, 90 notowań';
+    }else{
+      try{
+        const k=await get('https://data-api.binance.vision/api/v3/klines?symbol='+x.s+'USDT&interval='+iv+'&limit=300');
+        if(x.raw&&Math.abs(k.at(-1)[4]/x.raw-1)>.2)throw 0;
+        rows=k.map(r=>({time:r[0]/1000,open:+r[1],high:+r[2],low:+r[3],close:+r[4]}));note='Świece z Binance (USDT), czas UTC';
+      }catch{
+        const k=await get(CG+'coins/'+x.id+'/ohlc?vs_currency=usd&days=7');
+        rows=k.map(r=>({time:r[0]/1000,open:r[1],high:r[2],low:r[3],close:r[4]}));note='Świece z CoinGecko, ostatnie 7 dni';
+      }
+    }
+    if(id!==req||$('chart').hidden)return;
+    chart=LightweightCharts.createChart($('plot'),{autoSize:true,layout:{background:{color:'#0a0a0e'},textColor:'#7c808c'},grid:{vertLines:{color:'#1f2128'},horzLines:{color:'#1f2128'}},timeScale:{timeVisible:!line}});
+    const up='#00d995',down='#ff4d4f';
+    const last=rows.at(-1),v=line?last.value:last.close,p=Math.min(8,Math.max(2,4-Math.floor(Math.log10(v))));
+    const opt={priceFormat:{type:'price',precision:p,minMove:10**-p}};
+    const series=line?chart.addLineSeries({...opt,color:up}):chart.addCandlestickSeries({...opt,upColor:up,downColor:down,wickUpColor:up,wickDownColor:down,borderVisible:false});
+    series.setData(rows);chart.timeScale().fitContent();$('cinfo').textContent=note;
+  }catch{if(id===req)$('cinfo').textContent='Nie udało się pobrać wykresu. Spróbuj za minutę.'}
+}
+$('close').onclick=()=>{$('chart').hidden=true};
+$('tf').onclick=e=>{const i=e.target.dataset.i;if(!i)return;iv=i;for(const b of $('tf').children)b.classList.toggle('on',b===e.target);plot()};
+load();fiat();news();setInterval(load,180000);
+</script>
+</body>
+</html>
