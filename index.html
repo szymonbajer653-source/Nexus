@@ -2,59 +2,109 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memecoin Radar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus</title>
 <style>
-:root{--bg:#eef0ff;--card:#fff;--ink:#17123a;--mut:#625e80;--acc:#5b2eff;--up:#087a4b;--down:#c4224a}
-@media (prefers-color-scheme:dark){:root{--bg:#14102b;--card:#211b43;--ink:#f1efff;--mut:#aca7d0;--acc:#b7a4ff;--up:#4fe0a0;--down:#ff7a98}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:20px}
-h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1;margin:16px 0}
-.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
-section{background:var(--card);border-radius:12px;padding:16px;min-width:0}
-ul{list-style:none;padding:0;margin:0}
-li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #8884}
-li img{width:28px;height:28px;border-radius:50%}
-.name{flex:1;min-width:0;overflow-wrap:anywhere}
-.price{text-align:right;font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}
-small{color:var(--mut);display:block}
-a{color:var(--acc)}
-input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--ink)}
-input{width:100%}
+:root{color-scheme:dark;--bg:#0a0a0e;--card:#111218;--line:#23252e;--ink:#eceef2;--mut:#868a96;--g:#00d995;--r:#ff5a5f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0 0 0 52px;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Roboto,system-ui,sans-serif}
+nav{position:fixed;left:0;top:0;bottom:0;width:52px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:16px}
+nav a{color:var(--mut);font-size:20px;text-decoration:none}
+nav a:first-child{background:var(--g);color:#000;border-radius:10px;width:36px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:5px;font-size:22px}
+#ticker{display:flex;gap:24px;overflow-x:auto;white-space:nowrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+main{padding:14px;max-width:900px;margin:auto}
+h1{font-size:30px;line-height:1.15;margin:20px 0 6px}
+h2{font-size:17px}
+p,small{color:var(--mut)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.card strong{display:block;font-size:22px}
+input{width:100%;margin:16px 0;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+#tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);overflow-x:auto}
+#tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:inherit;padding:8px 0}
+#tabs button.on{color:var(--g);border-color:var(--g)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>span:last-child{text-align:right}
+.row small{display:block}
+.up{color:var(--g)!important}.down{color:var(--r)!important}
+a{color:var(--ink)}
+details{padding:6px 0}
 </style>
 </head>
 <body>
+<nav><a href="#top" title="Start">⌁</a><a href="#rynek" title="Rynek">↗</a><a href="#newsy" title="Newsy">◉</a><a href="#slownik" title="Słowniczek">?</a></nav>
+<header id="top"><b>NEXUS</b><small id="status">Łączenie…</small></header>
+<div id="ticker"></div>
 <main>
-<h1>Memecoin Radar</h1>
-<p>Ceny memecoinów i wiadomości ze świata, które mogą mieć na nie wpływ.</p>
-<button id="refresh">Odśwież dane</button>
-<div class="grid" style="margin-top:20px">
-<section>
-  <h2>Ceny (USD)</h2>
-  <input id="search" placeholder="Szukaj monety, np. doge" aria-label="Szukaj monety">
-  <small id="priceStatus">Ładowanie cen…</small>
-  <ul id="coins"></ul>
-  <small>Dane: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></small>
-</section>
-<section>
-  <h2>Wiadomości</h2>
-  <small id="newsStatus">Ładowanie wiadomości…</small>
-  <ul id="news"></ul>
-  <small>Dane: GDELT. Artykuły są głównie po angielsku.</small>
-</section>
+<h1>Rynek w jednym miejscu.</h1>
+<p>Krypto, memecoiny i waluty, prosto wyjaśnione.</p>
+<div class="stats">
+<div class="card"><small>Kapitalizacja krypto</small><strong id="cap">…</strong></div>
+<div class="card"><small>Wolumen 24h</small><strong id="vol">…</strong></div>
+<div class="card"><small>Dominacja BTC</small><strong id="dom">…</strong></div>
+<div class="card"><small>Strach i chciwość (0–100)</small><strong id="fear">…</strong></div>
 </div>
-<section style="margin-top:24px">
-  <h2>Słowniczek dla początkujących</h2>
-  <details><summary>Memecoin</summary>Kryptowaluta oparta na memie lub modzie. Jej cena zmienia się bardzo gwałtownie.</details>
-  <details><summary>Kapitalizacja</summary>Cena monety pomnożona przez liczbę monet w obiegu.</details>
-  <details><summary>Zmiana 24h</summary>O ile procent cena wzrosła lub spadła przez ostatnią dobę.</details>
-  <details><summary>Płynność</summary>Jak łatwo kupić lub sprzedać bez dużej zmiany ceny.</details>
-  <details><summary>Zmienność</summary>Jak mocno i szybko skacze cena.</details>
-  <details><summary>Rug pull</summary>Oszustwo, w którym twórcy monety wycofują pieniądze, a inwestorzy zostają z niczym.</details>
-</section><p><small>To nie jest porada inwestycyjna. Memecoiny są bardzo ryzykowne i można stracić całą wpłatę.</small></p>
+<input id="search" placeholder="Szukaj, np. BTC, DOGE, EUR" aria-label="Szukaj">
+<div id="rynek"><div id="tabs"><button data-t="crypto" class="on">Krypto</button><button data-t="meme">Memecoiny</button><button data-t="fiat">Waluty (PLN)</button></div></div>
+<div class="card" id="list">Ładowanie…</div>
+<h2 id="newsy">Wiadomości ze świata</h2>
+<div class="card" id="news">Ładowanie…</div>
+<h2 id="slownik">Słowniczek dla początkujących</h2>
+<div class="card">
+<details><summary>Memecoin</summary>Kryptowaluta oparta na memie lub modzie.</details>
+<details><summary>Kapitalizacja</summary>Cena pomnożona przez liczbę monet w obiegu.</details>
+<details><summary>Płynność</summary>Jak łatwo kupić lub sprzedać bez dużej zmiany ceny.</details>
+<details><summary>Zmienność</summary>Jak mocno i szybko skacze cena.</details>
+<details><summary>Rug pull</summary>Twórcy monety wycofują pieniądze, a inwestorzy zostają z niczym.</details>
+</div>
+<p>To nie jest porada inwestycyjna. Źródła: CoinGecko, NBP, alternative.me, GDELT.</p>
 </main>
-<script src="app.js"></script>
+<script>
+const CG='https://api.coingecko.com/api/v3/';
+const MK=CG+'coins/markets?vs_currency=usd&per_page=20';
+const data={crypto:[],meme:[],fiat:[]};let tab='crypto';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw r.status;return r.json()};
+const num=v=>v==null?'—':v.toLocaleString('pl-PL',{maximumSignificantDigits:5});
+const big=v=>'$'+(v>=1e12?(v/1e12).toFixed(2)+' bln':(v/1e9).toFixed(1)+' mld');
+const chg=v=>v==null?'':`<small class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(2)}%</small>`;
+function show(){
+  const q=$('search').value.toLowerCase();
+  const rows=data[tab].filter(x=>(x.s+' '+x.n).toLowerCase().includes(q));
+  $('list').innerHTML=rows.map(x=>`<div class="row"><span><b>${esc(x.s)}</b><small>${esc(x.n)}</small></span><span>${x.p}${chg(x.c)}</span></div>`).join('')||'Brak danych. Odśwież stronę za minutę.';
+}
+async function coins(key,url){
+  try{
+    data[key]=(await get(url)).map(c=>({s:c.symbol.toUpperCase(),n:c.name,p:'$'+num(c.current_price),c:c.price_change_percentage_24h}));
+    $('status').textContent='● '+new Date().toLocaleTimeString('pl-PL');
+    if(key==='crypto')$('ticker').innerHTML=data.crypto.slice(0,8).map(x=>`<span><b>${esc(x.s)}</b> ${x.p} <span class="${x.c>0?'up':'down'}">${(x.c??0).toFixed(2)}%</span></span>`).join('');
+    show();
+  }catch{$('status').textContent='Błąd cen, spróbuj za minutę';show()}
+}
+async function fiat(){
+  try{
+    const [old,now]=await get('https://api.nbp.pl/api/exchangerates/tables/a/last/2/?format=json');
+    data.fiat=now.rates.map(r=>{const o=old.rates.find(x=>x.code===r.code);return{s:r.code,n:r.currency,p:num(r.mid)+' zł',c:o?(r.mid/o.mid-1)*100:null}});
+    show();
+  }catch{}
+}
+async function stats(){
+  try{const d=(await get(CG+'global')).data;$('cap').textContent=big(d.total_market_cap.usd);$('vol').textContent=big(d.total_volume.usd);$('dom').textContent=d.market_cap_percentage.btc.toFixed(1)+'%'}catch{}
+  try{$('fear').textContent=(await get('https://api.alternative.me/fng/')).data[0].value}catch{}
+}
+async function news(){
+  try{
+    const d=await get('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=10&sort=datedesc&query='+encodeURIComponent('(bitcoin OR memecoin OR "central bank") sourcelang:english'));
+    $('news').innerHTML=d.articles.filter(a=>/^https?:/.test(a.url)).map(a=>`<div class="row"><span><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><small>${esc(a.domain)}</small></span></div>`).join('');
+  }catch{$('news').textContent='Nie udało się pobrać wiadomości.'}
+}
+function load(){coins('crypto',MK);coins('meme',MK+'&category=meme-token');stats()}
+$('search').oninput=show;
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;for(const b of $('tabs').children)b.className=b===e.target?'on':'';show()};
+load();fiat();news();setInterval(load,180000);
+</script>
 </body>
 </html>
