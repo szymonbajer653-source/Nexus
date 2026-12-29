@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memecoin Radar</title>
+<style>
+:root{--bg:#eef0ff;--card:#fff;--ink:#17123a;--mut:#625e80;--acc:#5b2eff;--up:#087a4b;--down:#c4224a}
+@media (prefers-color-scheme:dark){:root{--bg:#14102b;--card:#211b43;--ink:#f1efff;--mut:#aca7d0;--acc:#b7a4ff;--up:#4fe0a0;--down:#ff7a98}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px}
+h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1;margin:16px 0}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+section{background:var(--card);border-radius:12px;padding:16px;min-width:0}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #8884}
+li img{width:28px;height:28px;border-radius:50%}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.price{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+small{color:var(--mut);display:block}
+a{color:var(--acc)}
+input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--ink)}
+input{width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>Memecoin Radar</h1>
+<p>Ceny memecoinów i wiadomości ze świata, które mogą mieć na nie wpływ.</p>
+<button id="refresh">Odśwież dane</button>
+<div class="grid" style="margin-top:20px">
+<section>
+  <h2>Ceny (USD)</h2>
+  <input id="search" placeholder="Szukaj monety, np. doge" aria-label="Szukaj monety">
+  <small id="priceStatus">Ładowanie cen…</small>
+  <ul id="coins"></ul>
+  <small>Dane: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></small>
+</section>
+<section>
+  <h2>Wiadomości</h2>
+  <small id="newsStatus">Ładowanie wiadomości…</small>
+  <ul id="news"></ul>
+  <small>Dane: GDELT. Artykuły są głównie po angielsku.</small>
+</section>
+</div>
+<p><small>To nie jest porada inwestycyjna. Memecoiny są bardzo ryzykowne i można stracić całą wpłatę.</small></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
