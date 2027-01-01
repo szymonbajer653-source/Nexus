@@ -1,0 +1,22 @@
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edytory i IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logi i pliki tymczasowe
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# Zależności / build (na przyszłość)
+node_modules/
+dist/
+coverage/

@@ -1,0 +1,183 @@
+/* =========================================================
+   Nexus — Design System Tokens
+   Modern dark fintech/crypto terminal palette
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Surface layers */
+  --bg-canvas: #090d12;
+  --bg-surface: #0f151d;
+  --bg-surface-elevated: #141c26;
+  --bg-surface-hover: #192330;
+  --bg-input: #0c1219;
+  --bg-overlay: rgba(6, 9, 13, 0.82);
+
+  /* Borders */
+  --border-subtle: #1c2633;
+  --border-default: #263344;
+  --border-strong: #33445a;
+
+  /* Text */
+  --text-primary: #eef2f6;
+  --text-secondary: #98a6b8;
+  --text-muted: #68778a;
+  --text-inverse: #06100d;
+
+  /* Semantic accents (no purple on dark) */
+  --accent-primary: #38bdf8;
+  --accent-primary-soft: rgba(56, 189, 248, 0.12);
+  --accent-primary-border: rgba(56, 189, 248, 0.28);
+
+  --signal-buy: #10b981;
+  --signal-buy-bright: #34d399;
+  --signal-buy-soft: rgba(16, 185, 129, 0.13);
+  --signal-buy-border: rgba(16, 185, 129, 0.30);
+
+  --signal-sell: #f43f5e;
+  --signal-sell-bright: #fb7185;
+  --signal-sell-soft: rgba(244, 63, 94, 0.13);
+  --signal-sell-border: rgba(244, 63, 94, 0.30);
+
+  --signal-hold: #f59e0b;
+  --signal-hold-bright: #fbbf24;
+  --signal-hold-soft: rgba(245, 158, 11, 0.13);
+  --signal-hold-border: rgba(245, 158, 11, 0.30);
+
+  /* Category accents */
+  --cat-crypto: #38bdf8;
+  --cat-meme: #f59e0b;
+  --cat-etf: #2dd4bf;
+  --cat-stock: #60a5fa;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+  /* Layout dimensions */
+  --sidebar-width: 210px;
+  --topbar-height: 64px;
+  --ticker-height: 38px;
+  --mobile-nav-height: 64px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
+
+/* Global Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 900px 420px at 85% -10%, rgba(16, 185, 129, 0.05), transparent 65%),
+    radial-gradient(ellipse 700px 380px at 10% -10%, rgba(56, 189, 248, 0.045), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
